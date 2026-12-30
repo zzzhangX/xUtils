@@ -1,0 +1,22 @@
+[package]
+name = "xutils"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Local JSON formatting, validation, and JSONPath queries"
+
+[dependencies]
+# 使用系统字体支持中文输入和显示，保留桌面剪贴板及键盘导航。
+eframe = { version = "0.38.1", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "system_fonts", "wgpu"] }
+arboard = { version = "3.7", default-features = false }
+jsonxf = "1.1.1"
+# 查询需要稳定的对象顺序和长数字精度，普通格式化继续使用原始文本。
+serde_json = { version = "1.0", features = ["raw_value", "arbitrary_precision", "preserve_order"] }
+json-syntax = { version = "0.12.5", features = ["serde_json"] }
+rfc9535 = "0.1.2"
+
+[package.metadata.bundle]
+name = "xUtils"
+identifier = "app.xutils.desktop"
+category = "DeveloperTool"
+short_description = "Local JSON formatting, validation, and JSONPath queries"
